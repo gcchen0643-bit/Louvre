@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#18181b">
+    <title>羅浮宮 3 小時導覽</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">9:00 先衝熱門作品</p>
+          <h1>羅浮宮 3 小時導覽</h1>
+        </div>
+        <button class="ghost-button" id="resetStatus" type="button" aria-label="重置進度">重置</button>
+      </header>
+
+      <main>
+        <section class="hero-card" aria-labelledby="currentTitle">
+          <img class="hero-image" id="currentImage" src="assets/artworks/pyramid.jpg" alt="羅浮宮金字塔">
+          <div class="hero-overlay">
+            <div class="time-chip" id="currentTime">9:00 精華路線</div>
+            <h2 id="currentTitle">開始羅浮宮 3 小時導覽</h2>
+          </div>
+        </section>
+
+        <section class="quick-panel">
+          <div>
+            <p class="panel-label">目前進度</p>
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressBar"></span>
+            </div>
+          </div>
+          <p id="progressText" class="progress-text"></p>
+        </section>
+
+        <section class="tab-panel active" data-panel="route">
+          <section class="start-home" id="startHome" aria-labelledby="startTitle">
+            <div class="start-hero">
+              <p class="panel-label">開始導覽</p>
+              <h2 id="startTitle">3 小時看完羅浮宮願望清單</h2>
+              <p>先搶蒙娜麗莎，再收 Denon 大畫與勝利女神，中段確認《奴隸》特展，最後走古文明線。</p>
+              <div class="start-stats" aria-label="導覽摘要">
+                <span><strong>10</strong>站點</span>
+                <span><strong>3h</strong>總長</span>
+                <span><strong>9:00</strong>最佳起跑</span>
+              </div>
+            </div>
+
+            <div class="start-next">
+              <div>
+                <p class="panel-label">目前要前往</p>
+                <h3 id="startNextTitle"></h3>
+                <p id="startNextMeta"></p>
+              </div>
+              <div class="start-actions">
+                <button class="primary-button solid" id="startGuideBtn" type="button">開始 / 繼續導覽</button>
+                <button class="primary-button" id="startScheduleBtn" type="button">先看時間表</button>
+              </div>
+            </div>
+
+          </section>
+
+          <div class="guide-flow" id="guideFlow">
+          <div class="section-title">
+            <div>
+              <p class="panel-label">路線指引</p>
+              <h3>下一步怎麼走</h3>
+            </div>
+            <span id="crowdBadge" class="badge"></span>
+          </div>
+
+          <div class="direction-card">
+            <p id="currentDirections"></p>
+          </div>
+
+          <article class="art-detail inline-detail" id="routeArtDetail">
+            <div class="section-title compact">
+              <div>
+                <p class="panel-label">展品即時解說</p>
+                <h3 id="routeArtTitle"></h3>
+              </div>
+            </div>
+            <p id="routeArtIntro"></p>
+            <div class="info-grid" id="routeInfoGrid"></div>
+            <h4>看什麼</h4>
+            <ul id="routeLookList"></ul>
+            <h4>詳細說明</h4>
+            <p id="routeStoryText"></p>
+            <h4>現場觀看建議</h4>
+            <p id="routeTipText"></p>
+          </article>
+
+          <div class="confirm-card" id="confirmCard">
+            <p class="panel-label">目前狀況</p>
+            <h3 id="confirmQuestion">你有看到這個展覽品嗎？</h3>
+            <div class="confirm-actions">
+              <button class="seen-button" id="markSeen" type="button">看到了，前往下一站</button>
+              <button class="missed-button" id="markMissed" type="button">沒看到，給我替代方案</button>
+              <button class="primary-button" id="prevStop" type="button">回上一站</button>
+            </div>
+            <p id="statusNote" class="status-note"></p>
+          </div>
+
+
+<div class="history-card">
+            <div class="section-title compact">
+              <div>
+                <p class="panel-label">歷史紀錄</p>
+                <h3>跳回先前階段</h3>
+              </div>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+
+          <div class="timeline" id="timeline" aria-label="三小時路線時間軸"></div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="map">
+          <div class="section-title">
+            <div>
+              <p class="panel-label">官方地圖底圖</p>
+              <h3>路線與位置</h3>
+            </div>
+            <a class="map-link" href="assets/maps/louvre-map-2026-05.pdf">PDF</a>
+          </div>
+          <div class="map-tools">
+            <button type="button" data-focus="all">全圖</button>
+            <button type="button" data-focus="level1">1樓</button>
+            <button type="button" data-focus="level0">0樓</button>
+            <button type="button" data-focus="lower">-1/-2</button>
+            <button type="button" id="zoomOut">-</button>
+            <button type="button" id="zoomIn">+</button>
+          </div>
+          <div class="map-stage" id="mapStage">
+            <div class="map-content" id="mapContent">
+              <img src="assets/maps/louvre-map-page-2.png" alt="羅浮宮官方館內地圖">
+              <svg id="routeSvg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="mapPins"></div>
+            </div>
+          </div>
+          <p class="map-note">地圖為官方館內圖疊加路線提示，現場請以館內指標與當日開放展廳為準。</p>
+        </section>
+
+        <section class="tab-panel" data-panel="art">
+          <div class="section-title">
+            <div>
+              <p class="panel-label">展品介紹</p>
+              <h3 id="artTitle"></h3>
+            </div>
+          </div>
+          <article class="art-detail">
+            <p id="artIntro"></p>
+            <div class="info-grid" id="infoGrid"></div>
+            <h4>看什麼</h4>
+            <ul id="lookList"></ul>
+            <h4>背景故事</h4>
+            <p id="storyText"></p>
+            <h4>現場觀看建議</h4>
+            <p id="tipText"></p>
+            <h4>圖片來源</h4>
+            <p id="sourceText"></p>
+          </article>
+        </section>
+
+        <section class="tab-panel" data-panel="schedule">
+          <div class="section-title">
+            <div>
+              <p class="panel-label">時間表</p>
+              <h3>3 小時總覽</h3>
+            </div>
+          </div>
+          <div class="schedule-list" id="scheduleList"></div>
+          <article class="notice-card">
+            <h4>當日確認</h4>
+            <p>阿波羅藝廊目前官方開放表顯示關閉；米開朗基羅《奴隸》依 2026/4/15-2026/7/20「Michelangelo Rodin」特展規劃，請出發當日確認特展票券與時段。</p>
+          </article>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主要功能">
+        <button class="active" type="button" data-tab="route">開始導覽</button>
+        <button type="button" data-tab="map">地圖</button>
+        <button type="button" data-tab="schedule">時間表</button>
+      </nav>
+    </div>
+
+    <dialog class="confirm-dialog" id="actionDialog">
+      <div class="dialog-card">
+        <p class="panel-label" id="dialogEyebrow"></p>
+        <h3 id="dialogTitle"></h3>
+        <p id="dialogText"></p>
+        <div class="dialog-actions">
+          <button class="primary-button" id="cancelDialog" type="button">取消</button>
+          <button class="primary-button hidden" id="secondaryDialog" type="button">跳過下一站</button>
+          <button class="primary-button solid" id="confirmDialog" type="button">確認</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=20260523-2"></script>
+  </body>
+</html>
